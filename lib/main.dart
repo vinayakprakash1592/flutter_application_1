@@ -21,14 +21,16 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  String message = "Bhai aapki pehchaan??"; //(1)
-  final TextEditingController nameController = TextEditingController(); //(2)
-  String response = "";
-
-  void updateMessage() {
-    response = nameController.text.trim();
+  final TextEditingController num1Controller = TextEditingController();
+  final TextEditingController num2Controller = TextEditingController();
+  String message = "calculator";
+  String result = "";
+  void add() {
+    int n1 = int.parse(num1Controller.text.trim());
+    int n2 = int.parse(num2Controller.text.trim());
     setState(() {
-      message = "$response,aao bhai aao"; //do string ko add kiya hai.
+      int sum = n1 + n2;
+      result = sum.toString();
     });
   }
 
@@ -46,17 +48,25 @@ class _HomePageState extends State<HomePage> {
           children: [
             Text(message),
             TextField(
-              controller: nameController,
+              controller: num1Controller,
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
-                labelText: "enter your pehachaan ",
+                labelText: "enter first no",
               ),
             ),
+            TextField(
+              controller: num2Controller,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: "enter second no",
+              ),
+            ),
+            Text(result),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: updateMessage,
+        onPressed: add,
         child: Text("Submit"),
       ),
     );
