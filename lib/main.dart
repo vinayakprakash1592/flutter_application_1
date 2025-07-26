@@ -16,7 +16,42 @@ class MyApp extends StatelessWidget {
           centerTitle: true,
           backgroundColor: Colors.amber,
         ),
-        body: Center(child: Text("hello vinayak")),
+        body: Center(
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.blue,
+              // border: Border.all(color: Colors.black, width: 4),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  offset: Offset(5, 5),
+                  // color: Colors.black.withOpacity(0.5),
+                  spreadRadius: 5,
+                  blurRadius: 5,
+                ),
+              ],
+            ),
+            height: 200,
+            width: 200,
+            padding: EdgeInsets.all(8),
+            child: Center(
+              child: Container(
+                height: 100,
+                width: 100,
+                color: Colors.green,
+                padding: EdgeInsets.all(8),
+                child: Center(
+                  child: Container(
+                    height: 50,
+                    width: 50,
+                    color: Colors.yellow,
+                    padding: EdgeInsets.all(8),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
