@@ -21,10 +21,14 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  String message = "Bhai Bol??";
+  String message = "Bhai aapki pehchaan??"; //(1)
+  final TextEditingController nameController = TextEditingController(); //(2)
+  String response = "";
+
   void updateMessage() {
+    response = nameController.text.trim();
     setState(() {
-      message = "bhai bata!!";
+      message = "$response,aao bhai aao"; //do string ko add kiya hai.
     });
   }
 
@@ -37,46 +41,17 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Colors.amber,
       ),
       body: Center(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          // crossAxisAlignment: CrossAxisAlignment.center,
-          // yaha pe main axis lgana padega  tab exact center me aayega
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.pink.shade50,
-                // border: Border.all(color: Colors.black, width: 4),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              height: 100,
-              width: 100,
-              child: Center(
-                child: Text(
-                  message,
-                  style: TextStyle(color: Colors.pink.shade700),
-                ),
+            Text(message),
+            TextField(
+              controller: nameController,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: "enter your pehachaan ",
               ),
             ),
-            // SizedBox(height: 10),
-            // Container(
-            //   decoration: BoxDecoration(
-            //     color: Colors.pink.shade50,
-            //     // border: Border.all(color: Colors.black, width: 4),
-            //     borderRadius: BorderRadius.circular(8),
-            //   ),
-            //   height: 100,
-            //   width: 100,
-            // ),
-            // SizedBox(height: 10),
-            // Container(
-            //   decoration: BoxDecoration(
-            //     color: Colors.blue,
-            //     // border: Border.all(color: Colors.black, width: 4),
-            //     borderRadius: BorderRadius.circular(8),
-            //   ),
-            //   height: 100,
-            //   width: 100,
-            // ),
           ],
         ),
       ),
