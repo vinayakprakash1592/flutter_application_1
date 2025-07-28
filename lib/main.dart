@@ -26,12 +26,18 @@ class _HomePageState extends State<HomePage> {
   String message = "calculator";
   String result = "";
   void add() {
-    int n1 = int.parse(num1Controller.text.trim());
-    int n2 = int.parse(num2Controller.text.trim());
-    setState(() {
+    int? n1 = int.tryParse(num1Controller.text.trim());
+    int? n2 = int.tryParse(num2Controller.text.trim());
+    if (n1 != null && n2 != null) {
       int sum = n1 + n2;
-      result = sum.toString();
-    });
+      setState(() {
+        result = sum.toString();
+      });
+    } else {
+      setState(() {
+        result = "please enter the valid numbers ";
+      });
+    }
   }
 
   @override
